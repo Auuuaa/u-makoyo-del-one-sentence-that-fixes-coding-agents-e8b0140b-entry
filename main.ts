@@ -23,7 +23,9 @@ function validate(sentence: string): void {
   }
   const terminators = sentence.split("").filter((c) => ".!?".includes(c));
   if (terminators.length !== 1 || !sentence.endsWith(".")) {
-    throw new Error("Entry must be exactly one sentence ending with a period");
+    throw new Error(
+      `Entry must be exactly one sentence ending with a period, but found ${terminators.length} sentence terminator(s)`,
+    );
   }
 }
 
